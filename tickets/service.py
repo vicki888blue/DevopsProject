@@ -107,7 +107,7 @@ def validate_update(form, username: str):
     if raw_assignee is not None:
         data["Assignee"] = _clean_str(raw_assignee) or ""
 
-    # audit fields (if your schema supports them)
+    # audit fields 
     data["UpdatedBy"] = username
     data["UpdatedAt"] = datetime.utcnow().isoformat(timespec="seconds")
 
