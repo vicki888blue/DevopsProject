@@ -103,13 +103,13 @@ def register_submit():
 
         return redirect(url_for("auth.login_form"))
 
-    except Exception:
-        flash(
-            "Registration error. Try a different username or email address.",
-            "error"
-        )
+    except Exception as e:
+    
+        print("REGISTER ERROR:", repr(e))
+        flash(f"Registration error: {e}", "error")
+        return redirect(url_for("auth.register_form")) 
 
-        return redirect(url_for("auth.register_form"))
+        
 
 
 # ------------------------

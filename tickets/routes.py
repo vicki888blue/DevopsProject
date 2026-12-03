@@ -9,8 +9,8 @@ from auth.roles import ROLE_ADMIN, ROLE_AGENT
 from . import repository as repo
 from . import service as svc
 
-# Point the blueprint at the project-level /templates folder
-# (i.e., /home/vicki888blue/templates on PythonAnywhere)
+
+# (/home/vicki888blue/templates on PythonAnywhere)
 tickets_bp = Blueprint(
     "tickets",
     __name__,
