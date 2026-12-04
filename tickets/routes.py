@@ -4,7 +4,7 @@ from sqlalchemy.exc import IntegrityError
 
 from auth.decorators import login_required, role_required
 from auth.service import get_current_user
-from auth.roles import ROLE_ADMIN, ROLE_AGENT
+from auth.roles import ROLE_ADMIN, ROLE_USER
 
 from . import repository as repo
 from . import service as svc
@@ -27,14 +27,14 @@ def list_tickets():
 # NEW FORM: GET /tickets/new  (Admin + Agent)
 @tickets_bp.get("/new")
 @login_required
-@role_required(ROLE_ADMIN, ROLE_AGENT)
+@role_required(ROLE_ADMIN)
 def new_form():
     return render_template("tickets_new.html", user=get_current_user())
 
 # CREATE: POST /tickets  (Admin + Agent)
 @tickets_bp.post("/")
 @login_required
-@role_required(ROLE_ADMIN, ROLE_AGENT)
+@role_required(ROLE_ADMIN)
 def create():
     user = get_current_user()
 
@@ -66,7 +66,7 @@ def detail(ticket):
 # EDIT FORM: GET /tickets/<ticket>/edit  (Admin + Agent)
 @tickets_bp.get("/<ticket>/edit")
 @login_required
-@role_required(ROLE_ADMIN, ROLE_AGENT)
+@role_required(ROLE_ADMIN)
 def edit_form(ticket):
     row = repo.get_ticket(ticket)
     if not row:
@@ -76,7 +76,7 @@ def edit_form(ticket):
 # UPDATE: POST /tickets/<ticket>/ed  (Admin + Agent)
 @tickets_bp.post("/<ticket>/edit")
 @login_required
-@role_required(ROLE_ADMIN, ROLE_AGENT)
+@role_required(ROLE_ADMIN)
 def update(ticket):
     user = get_current_user()
 
@@ -93,7 +93,7 @@ def update(ticket):
 # CLOSE: POST /tickets/<ticket>/close  (Admin + Agent)
 @tickets_bp.post("/<ticket>/close")
 @login_required
-@role_required(ROLE_ADMIN, ROLE_AGENT)
+@role_required(ROLE_ADMIN,)
 def close(ticket):
     updated = repo.close_ticket(ticket)
     flash("Ticket closed." if updated else "Ticket not found.", "success" if updated else "error")
@@ -102,7 +102,7 @@ def close(ticket):
 # DELETE: POST /tickets/<ticket>/delete  (Admin + Agent)
 @tickets_bp.post("/<ticket>/delete")
 @login_required
-@role_required(ROLE_ADMIN, ROLE_AGENT)
+@role_required(ROLE_ADMIN)
 def delete(ticket):
     deleted = repo.delete_ticket(ticket)
     flash("Ticket deleted." if deleted else "Ticket not found.", "success" if deleted else "error")

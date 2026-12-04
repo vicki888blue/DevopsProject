@@ -35,6 +35,7 @@
 
     {% if session.get('user_id') and session.get('role_id') == 2 %}
       <a href="{{ url_for('tickets.new_form') }}">New Ticket</a>
+      <a href="{{ url_for('auth.admin_users') }}">Users</a>
     {% endif %}
 
     <span class="right">

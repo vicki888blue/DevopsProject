@@ -1,9 +1,15 @@
 from flask import (
     Blueprint, render_template, request,
-    redirect, url_for, flash, session
+    redirect, url_for, flash, session, abort
 )
-from .service import register_user, authenticate
-from .roles import ROLE_USER
+from .service import (
+    register_user,
+    authenticate,
+    get_all_users,
+    update_user_role
+)
+from .roles import ROLE_USER, ROLE_ADMIN
+from auth.decorators import login_required, role_required
 import re
 
 # IMPORTANT:
@@ -181,3 +187,28 @@ def logout():
     )
 
     return redirect(url_for("auth.login_form"))
+
+@auth_bp.route("/admin/users")
+@login_required
+@role_required(2)
+def admin_users():
+
+    users = get_all_users()
+
+    return render_template(
+        "admin_users.html",
+        users=users
+    )
+
+@auth_bp.post("/admin/users/<int:user_id>/role")
+@login_required
+@role_required(ROLE_ADMIN)
+def update_role(user_id):
+
+    role_id = int(request.form.get("role_id"))
+
+    update_user_role(user_id, role_id)
+
+    flash("User role updated.", "success")
+
+    return redirect(url_for("auth.admin_users"))

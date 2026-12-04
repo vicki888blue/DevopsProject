@@ -1,8 +1,25 @@
-# auth/service.py
 from flask import session
 from sqlalchemy import text
 from werkzeug.security import generate_password_hash, check_password_hash
-from db import connect, transaction  # <-- use your SQLAlchemy helpers
+
+from db import connect, transaction
+
+def get_all_users():
+
+    with connect() as conn:
+
+        result = conn.execute(text("""
+            SELECT
+                id,
+                username,
+                email,
+                role_id
+            FROM users
+            ORDER BY username
+        """))
+
+        return result.mappings().all()
+
 
 def register_user(username: str, email: str, password: str, role_id: int = 1) -> None:
     """
@@ -69,3 +86,20 @@ def get_current_user():
             "email": row["email"],
             "role_id": row["role_id"],
         }
+
+def update_user_role(user_id: int, role_id: int):
+
+        sql = text("""
+        UPDATE users
+        SET role_id = :role_id
+        WHERE id = :user_id
+        """)
+
+        with transaction() as conn:
+         conn.execute(
+            sql,
+            {
+                "role_id": role_id,
+                "user_id": user_id
+            }
+        )
