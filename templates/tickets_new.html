@@ -29,9 +29,12 @@
     </select>
   </div>
 
-  <div class="field">
-    <label for="StatusID">Status ID</label>
-    <input id="StatusID" name="StatusID" type="number" min="1" step="1" value="1" required>
+ <div class="field">
+    <label for="StatusID">Assignment Status</label>
+    <select id="StatusID" name="StatusID" required>
+        <option value="Not Assigned" selected>Not Assigned</option>
+        <option value="Assigned">Assigned</option>
+    </select>
   </div>
 
   <div class="field">

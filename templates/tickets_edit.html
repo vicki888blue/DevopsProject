@@ -34,8 +34,17 @@
   </div>
 
   <div class="field">
-    <label for="StatusID">Status ID</label>
-    <input id="StatusID" name="StatusID" value="{{ row.StatusID }}" required>
+    <label for="StatusID">Assignment Status</label>
+    <select id="StatusID" name="StatusID" required>
+    <option value="Not Assigned"
+            {% if row.StatusID == 'Not Assigned' %}selected{% endif %}>
+            Not Assigned
+    </option>
+    <option value="Assigned"
+            {% if row.StatusID == 'Assigned' %}selected{% endif %}>
+            Assigned
+    </option>
+    </select>
   </div>
 
   <button class="btn" type="submit">Save Changes</button>
