@@ -13,7 +13,6 @@ def test_home_page_loads():
     with app.test_client() as client:
         response = client.get("/")
 
-        print("Status code:", response.status_code)
-        print("Redirect location:", response.location)
-
+        assert response.status_code == 302
+        assert response.location == "/login"
         assert response.status_code == 200
