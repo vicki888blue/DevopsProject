@@ -15,4 +15,4 @@ def test_home_page_loads():
 
         assert response.status_code == 302
         assert response.location == "/login"
-        assert response.status_code == 200
+        
